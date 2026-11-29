@@ -26,12 +26,15 @@ RUN arch=$(uname -m) && \
     else \
     IPFS_ARCH="amd64"; \
     fi && \
-    wget "https://dist.ipfs.tech/kubo/v${KUBO_VERSION}/kubo_v${KUBO_VERSION}_linux-${IPFS_ARCH}.tar.gz" && \
-    tar -xvzf "kubo_v${KUBO_VERSION}_linux-${IPFS_ARCH}.tar.gz" && \
+    archive="kubo_v${KUBO_VERSION}_linux-${IPFS_ARCH}.tar.gz" && \
+    release="https://github.com/ipfs/kubo/releases/download/v${KUBO_VERSION}" && \
+    wget --timeout=30 --tries=3 "$release/$archive" "$release/$archive.sha512" && \
+    sha512sum --check "$archive.sha512" && \
+    tar -xvzf "$archive" && \
     cd kubo && \
     bash install.sh && \
     cd .. && \
-    rm -rf "kubo_v${KUBO_VERSION}_linux-${IPFS_ARCH}.tar.gz"
+    rm -f "$archive" "$archive.sha512"
 
 # <----------------- UV installation ----------------->
 # The installer requires curl (and certificates) to download the release archive
