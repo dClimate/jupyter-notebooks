@@ -1,0 +1,14 @@
+{
+  "name": "jupyter-notebooks-infrastructure",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "railway:check": "tsc --noEmit"
+  },
+  "dependencies": {
+    "railway": "3.16.0"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2"
+  }
+}

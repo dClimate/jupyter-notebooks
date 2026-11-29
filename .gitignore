@@ -7,3 +7,8 @@
 
 /notebooks/downloaded_data
 /notebooks/output_data
+
+# Railway IaC dependencies and local plan files
+.railway/node_modules/
+.railway/.cac-migration.json
+railway-plan*.json
